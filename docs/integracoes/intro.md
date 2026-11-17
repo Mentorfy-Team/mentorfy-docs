@@ -294,7 +294,7 @@ No topo da página, você encontra a **URL do webhook** da sua conta na Mentorfy
 
 Clique no ícone de copiar ao lado da URL para copiá-la rapidamente.
 
-A plataforma também oferece links de instrução específicos para cada gateway. Clique no nome da plataforma desejada para acessar o passo a passo de configuração: Hotmart, Kiwify, Eduzz, Stripe, Asaas, Greenn, Hubla, Cakto, Kirvano, Pagar.me, Payt, Herospark, DM Guru, Xgrow e Voomp.
+A plataforma também oferece links de instrução específicos para cada gateway. Clique no nome da plataforma desejada para acessar o passo a passo de configuração: Hotmart, Kiwify, Eduzz, Stripe, Asaas, Greenn, Hubla, Cakto, Kirvano, Pagar.me, Payt, Herospark, DM Guru, Xgrow, Voomp e EasyFlow.
 
 ### **Como criar uma Nova Chave de Segurança**
 
