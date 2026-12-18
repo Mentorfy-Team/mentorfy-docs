@@ -2,6 +2,21 @@ import { themes as prismThemes } from 'prism-react-renderer';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
+// O Docusaurus carrega este arquivo uma vez por idioma e diz qual em
+// DOCUSAURUS_CURRENT_LOCALE. O footer.json de en/es só traduz o rótulo,
+// não o link: por isso o href dos links legais sai daqui.
+const currentLocale = process.env.DOCUSAURUS_CURRENT_LOCALE ?? 'pt';
+const legalLinks =
+  currentLocale === 'pt'
+    ? {
+        terms: 'https://mentorfy.io/docs/termos-de-uso',
+        privacy: 'https://mentorfy.io/docs/politica-de-privacidade',
+      }
+    : {
+        terms: 'https://mentorfy.io/docs/terms-of-use',
+        privacy: 'https://mentorfy.io/docs/privacy-policy',
+      };
+
 const config: Config = {
   title: 'Documentação Mentorfy',
   tagline: 'De mentores para mentores.',
@@ -176,11 +191,11 @@ const config: Config = {
           items: [
             {
               label: 'Termos de Uso',
-              href: 'https://mentorfy.io/docs/terms-of-use',
+              href: legalLinks.terms,
             },
             {
               label: 'Privacidade',
-              href: 'https://mentorfy.io/docs/privacy-policy',
+              href: legalLinks.privacy,
             },
           ],
         },
