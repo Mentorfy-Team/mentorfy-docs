@@ -1,26 +1,43 @@
 const { test, beforeEach } = require('node:test');
 const assert = require('node:assert/strict');
+
+// O store roda de verdade, sobre um Blob em memória que respeita allowOverwrite e ifMatch.
+let files;
+let etagCount = 0;
+const blobPath = require.resolve('@vercel/blob');
+require.cache[blobPath] = {
+  id: blobPath,
+  filename: blobPath,
+  loaded: true,
+  exports: {
+    get: async (path) => {
+      const file = files.get(path);
+      return file?.body ? { stream: new Response(file.body).body, blob: { etag: file.etag } } : null;
+    },
+    put: async (path, body, { allowOverwrite, ifMatch }) => {
+      const file = files.get(path);
+      if (file && !allowOverwrite) throw new Error('já existe');
+      if (ifMatch && file?.etag !== ifMatch) throw new Error('etag diferente');
+      const etag = `e${(etagCount += 1)}`;
+      files.set(path, { body, etag });
+      return { etag };
+    },
+    del: async (path) => files.delete(path),
+    list: async () => ({ blobs: [...files.keys()].map((pathname) => ({ pathname })), hasMore: false }),
+  },
+};
+
 const { createHandler } = require('../lib/genpress/handler');
+const store = require('../lib/genpress/store');
 const { sanitizeArticle } = require('../lib/genpress/sanitize');
 
 const TOKEN = 'a'.repeat(64);
 const HOOK = 'https://hook.test/deploy';
-let posts;
 let hookCalls;
 let hookStatus;
 
-const store = {
-  read: async (id) => (posts.has(id) ? { article: posts.get(id), etag: 'e' } : null),
-  create: async (slug, fields) => {
-    let id = slug;
-    for (let n = 2; posts.has(id); n += 1) id = `${slug}-${n}`;
-    const article = { id, ...fields };
-    posts.set(id, article);
-    return article;
-  },
-  update: async (article) => posts.set(article.id, article),
-  remove: async (id) => posts.delete(id),
-};
+const pathOf = (id) => `preview/artigos/${id}.json`;
+const post = (id) => JSON.parse(files.get(pathOf(id)).body);
 const handle = createHandler(store);
 
 const payload = (extra) => ({
@@ -46,7 +63,8 @@ async function send(body, { token = TOKEN, method = 'POST' } = {}) {
 }
 
 beforeEach(() => {
-  posts = new Map();
+  files = new Map();
+  delete process.env.VERCEL_ENV;
   hookCalls = 0;
   hookStatus = 201;
   process.env.GENPRES_API_TOKEN = TOKEN;
@@ -67,7 +85,7 @@ test('cria com 201 e pede o build', async () => {
     post_url: 'https://docs.mentorfy.io/artigos/ola-mundo',
     status: 'publish',
   });
-  assert.match(posts.get('ola-mundo').content, /<p>Texto<\/p>/);
+  assert.match(post('ola-mundo').content, /<p>Texto<\/p>/);
   assert.equal(hookCalls, 1);
 });
 
@@ -78,19 +96,87 @@ test('atualiza com 200, sem duplicar e sem mudar a URL', async () => {
   );
   assert.equal(status, 200);
   assert.equal(body.post_id, 'ola-mundo');
-  assert.equal(posts.size, 1);
-  assert.equal(posts.get('ola-mundo').title, 'Novo');
+  assert.equal(files.size, 1);
+  assert.equal(post('ola-mundo').title, 'Novo');
 });
 
-test('slug repetido ganha sufixo', async () => {
+test('mesmo slug com outro conteúdo ganha sufixo, sem tocar no primeiro', async () => {
   await send(payload());
-  assert.equal((await send(payload())).body.post_id, 'ola-mundo-2');
+  const { status, body } = await send(payload({ content: '<p>Outro</p>' }));
+  assert.equal(status, 201);
+  assert.equal(body.post_id, 'ola-mundo-2');
+  assert.match(post('ola-mundo').content, /Texto/);
+});
+
+test('create repetido devolve o mesmo post_id com 200 e pede o build de novo', async () => {
+  await send(payload({ content: '<p>Primeiro</p>' }));
+  await send(payload());
+  const { status, body } = await send(payload());
+  assert.equal(status, 200);
+  assert.equal(body.post_id, 'ola-mundo-2');
+  assert.equal(files.size, 2);
+  assert.equal(hookCalls, 3);
+});
+
+test('create repetido publica um rascunho, mas não despublica', async () => {
+  await send(payload({ status: 'draft' }));
+  assert.equal((await send(payload())).body.status, 'publish');
+  assert.equal((await send(payload({ status: 'draft' }))).body.status, 'publish');
+  assert.equal(post('ola-mundo').status, 'publish');
+});
+
+test('create repetido com hook falhando não apaga o artigo que já está no ar', async () => {
+  await send(payload());
+  hookStatus = 500;
+  assert.equal((await send(payload())).status, 500);
+  assert.equal(post('ola-mundo').status, 'publish');
+});
+
+test('update sem post_id cria com 201', async () => {
+  for (const [i, postId] of [null, '', undefined].entries()) {
+    const { status } = await send(payload({ action: 'update', post_id: postId, slug: `p-${i}` }));
+    assert.equal(status, 201);
+  }
+  assert.equal(files.size, 3);
+});
+
+test('despublicar com hook falhando: o reenvio pede o build que faltou', async () => {
+  await send(payload());
+  const unpublish = payload({ action: 'update', post_id: 'ola-mundo', status: 'draft' });
+  hookStatus = 500;
+  assert.equal((await send(unpublish)).status, 500);
+  assert.equal(post('ola-mundo').buildPending, true);
+  hookStatus = 201;
+  hookCalls = 0;
+  assert.equal((await send(unpublish)).status, 200);
+  assert.equal(hookCalls, 1);
+  assert.equal(post('ola-mundo').buildPending, false);
+  await send(unpublish);
+  assert.equal(hookCalls, 1);
+});
+
+test('erro do hook não leva a URL dele para o log', async (t) => {
+  const logged = t.mock.method(console, 'error', () => {});
+  globalThis.fetch = async (url) => {
+    throw new TypeError(`Failed to parse URL from ${url}`);
+  };
+  assert.equal((await send(payload())).status, 500);
+  assert.equal(logged.mock.callCount(), 1);
+  assert.doesNotMatch(JSON.stringify(logged.mock.calls[0].arguments), /hook\.test/);
+});
+
+test('build só lista publicados e falha se um artigo não abrir', async () => {
+  await send(payload());
+  await send(payload({ slug: 'rascunho', status: 'draft' }));
+  assert.deepEqual((await store.listPublished()).map(({ id }) => id), ['ola-mundo']);
+  files.set(pathOf('vazio'), { body: null, etag: 'x' });
+  await assert.rejects(store.listPublished(), /voltou vazio/);
 });
 
 test('rascunho não pede build; despublicar pede', async () => {
   await send(payload({ status: 'draft' }));
   assert.equal(hookCalls, 0);
-  assert.equal(posts.get('ola-mundo').publishedAt, null);
+  assert.equal(post('ola-mundo').publishedAt, null);
   await send(payload({ action: 'update', post_id: 'ola-mundo' }));
   assert.equal(hookCalls, 1);
   const { body } = await send(payload({ action: 'update', post_id: 'ola-mundo', status: 'draft' }));
@@ -112,10 +198,11 @@ test('erros de validação, 404 e 405', async () => {
   assert.equal((await send([])).status, 400);
   for (const extra of [
     { title: ' ' }, { content: '' }, { content: '<script>x</script>' },
-    { action: 'delete' }, { status: 'x' }, { action: 'update', post_id: null },
+    { action: 'delete' }, { status: 'x' },
   ]) {
     const { status, body } = await send(payload(extra));
     assert.equal(status, 422);
+    assert.equal(body.error_code, 'invalid_payload');
     assert.ok(body.message);
   }
   const missing = await send(payload({ action: 'update', post_id: '../segredo' }));
@@ -130,13 +217,13 @@ test('build que não dispara: 500 sem detalhe e sem artigo órfão', async () =>
   assert.equal(status, 500);
   assert.equal(body.error_code, 'internal_error');
   assert.doesNotMatch(JSON.stringify(body), /hook/i);
-  assert.equal(posts.size, 0);
+  assert.equal(files.size, 0);
   assert.equal(hookCalls, 3);
 });
 
 test('resumo é cortado em 160', async () => {
   await send(payload({ excerpt: 'á'.repeat(300) }));
-  assert.equal([...posts.get('ola-mundo').excerpt].length, 160);
+  assert.equal([...post('ola-mundo').excerpt].length, 160);
 });
 
 test('limpa o HTML e preserva imagem e JSON-LD', () => {

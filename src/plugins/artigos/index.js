@@ -12,7 +12,7 @@ module.exports = function artigosPlugin({ i18n }) {
       if (store.isConfigured()) {
         const published = await store.listPublished();
         // O HTML cru fica de fora: só o limpo pode chegar à página.
-        return published.map(({ content, ...article }) => ({
+        return published.map(({ content, revision, buildPending, ...article }) => ({
           ...article,
           ...sanitizeArticle(content, article.title),
         }));
