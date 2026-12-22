@@ -67,7 +67,7 @@ test('cria com 201 e pede o build', async () => {
     post_url: 'https://docs.mentorfy.io/artigos/ola-mundo',
     status: 'publish',
   });
-  assert.equal(posts.get('ola-mundo').html, '<p>Texto</p>');
+  assert.match(posts.get('ola-mundo').content, /<p>Texto<\/p>/);
   assert.equal(hookCalls, 1);
 });
 

@@ -29,7 +29,7 @@ export default function Artigo({artigo}: {artigo: ArtigoCompleto}): ReactNode {
             <h1>{title}</h1>
             <time dateTime={publishedAt}>{formatarData(publishedAt)}</time>
           </header>
-          {/* HTML já limpo em lib/genpress/sanitize.js antes de ser gravado. */}
+          {/* HTML já limpo no build por lib/genpress/sanitize.js. */}
           <div className="markdown" dangerouslySetInnerHTML={{__html: html}} />
         </article>
       </main>

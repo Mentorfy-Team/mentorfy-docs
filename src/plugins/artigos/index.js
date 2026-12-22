@@ -1,4 +1,5 @@
 const store = require('../../../lib/genpress/store');
+const { sanitizeArticle } = require('../../../lib/genpress/sanitize');
 
 // Gera /artigos e /artigos/<id> com o que a GenPres publicou. Só em português.
 module.exports = function artigosPlugin({ i18n }) {
@@ -8,7 +9,14 @@ module.exports = function artigosPlugin({ i18n }) {
 
     async loadContent() {
       if (!isDefaultLocale) return [];
-      if (store.isConfigured()) return store.listPublished();
+      if (store.isConfigured()) {
+        const published = await store.listPublished();
+        // O HTML cru fica de fora: só o limpo pode chegar à página.
+        return published.map(({ content, ...article }) => ({
+          ...article,
+          ...sanitizeArticle(content, article.title),
+        }));
+      }
       // Em produção, seguir sem o Blob tiraria todos os artigos do ar.
       if (process.env.VERCEL_ENV === 'production') {
         throw new Error('[artigos] Blob não configurado: build de produção interrompido.');
