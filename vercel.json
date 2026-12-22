@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "api/genpress.mjs": { "maxDuration": 45 }
+    "api/genpress.mjs": { "maxDuration": 58 }
   },
   "redirects": [
     { "source": "/:locale(en|es)/artigos/:path*", "destination": "/artigos/:path*", "permanent": false }
