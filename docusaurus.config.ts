@@ -58,6 +58,7 @@ const config: Config = {
 
   plugins: [
     require.resolve('./src/plugins/search-index-plugin'),
+    require.resolve('./src/plugins/artigos'),
     [
       '@docusaurus/plugin-client-redirects',
       {
@@ -162,7 +163,8 @@ const config: Config = {
               label: 'Todas as aulas em vídeo',
               to: '/docs/comece/todas-as-aulas',
             },
-
+            // Os artigos só existem em português.
+            ...(currentLocale === 'pt' ? [{ label: 'Artigos', to: '/artigos' }] : []),
           ],
         },
         {
