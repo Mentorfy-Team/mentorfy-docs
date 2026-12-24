@@ -4,89 +4,97 @@ sidebar_position: 2
 
 # Asaas
 
-Sigue este paso a paso para integrar tu flujo de ventas con el flujo de entrega de Mentorfy usando Asaas.
+Sigue este paso a paso para habilitar el acceso en Mentorfy cuando una venta se pague en Asaas.
 
-Antes de configurar el webhook, crea una **URL de Entrada** en Mentorfy. Esta URL define qué productos, categorías o clases se habilitarán cuando Asaas confirme un cobro.
+Necesitas dos cosas: la **clave de API** de Asaas y una **URL entrante** de Mentorfy. El panel de Asaas está en portugués, por eso sus nombres aparecen aquí como en la pantalla.
 
-1. En Mentorfy, ve a **Integraciones > Entrada** y haz clic en **+ Nueva URL**.
+## 1. Genera la clave de API en Asaas
 
-2. Completa la URL con un nombre descriptivo, selecciona **Asaas** como pasarela de pago y elige los productos y/o categorías que deben habilitarse. Luego haz clic en **Crear** y copia la URL generada.
+El aviso de venta de Asaas no trae el nombre ni el correo de quien compró. Mentorfy usa la clave de API para buscar esos datos. Sin ella, el acceso no se habilita.
 
-:::tip
-Consulta el paso a paso completo en [Cómo crear una URL de Entrada](/docs/integracoes/intro#como-criar-uma-nova-url-de-entrada).
+1. En Asaas, entra con un usuario administrador, haz clic en el **ícono de la cuenta**, en la esquina superior derecha, y abre **Integrações > Chaves de API** (Integraciones > Claves de API).
+
+<img src="/docs/img/asaas_apikey_nav.png" alt="Menú de la cuenta de Asaas con Integraciones y la pestaña de la clave de API" />
+<br/>
+
+2. Genera una nueva clave y cópiala.
+
+<img src="/docs/img/asaas_apikey.png" alt="Botón para generar una nueva clave de API en Asaas" />
+<br/>
+
+:::caution La clave aparece una sola vez
+Cópiala antes de salir de la página. Si la pierdes, genera otra. Trata la clave como una contraseña: no la envíes por mensaje.
 :::
 
-3. Inicia sesión en tu cuenta de Asaas y accede al menú del usuario
-```
-Navega hasta Integraciones > Clave de API
-```
-<img src="/docs/img/asaas_apikey_nav.png" alt="clave de API"  /> 
+## 2. Crea la URL entrante en Mentorfy
+
+Esta URL define qué productos y categorías se habilitan cuando Asaas confirma un cobro.
+
+1. En Mentorfy, ve a **Integraciones > entrante** y haz clic en **Nueva URL**.
+
+2. Escribe un nombre y, en **Pasarela de pago**, elige **Asaas**.
+
+3. En el campo **Webhook/clave API**, pega la clave de API que copiaste de Asaas.
+
+4. Elige los productos y/o categorías, haz clic en **crear** y copia la URL generada.
+
+:::tip
+Consulta todos los campos en [Cómo crear una URL de Entrada](/docs/integracoes/intro#como-criar-uma-nova-url-de-entrada).
+:::
+
+## 3. Configura el webhook en Asaas
+
+1. En Asaas, haz clic en el **ícono de la cuenta** y abre **Integrações > Webhooks**.
+
+<img src="/docs/img/asaas_webhooks.png" alt="Ruta hasta Integraciones > Webhooks en Asaas" />
 <br/>
 
-4. Haz clic en **Generar nueva clave de API**; tras la verificación, podrás copiar tu clave — **copia esa clave generada**.
+2. Haz clic en **Criar Webhook** (Crear Webhook).
 
-<img src="/docs/img/asaas_apikey.png" alt="clave de API" /> 
-<br/>
-
-5. Regresa a Mentorfy, ve a **Integraciones > Claves** y registra la clave generada para la plataforma Asaas.
-
-<img src="/docs/img/asaas_apikey_mentorfy.png" alt="clave de API" /> 
-<br/>
-<br/>
-
-6. **Guarda la configuración.**
-
-## Configurando el Webhook en Asaas
-
-1. Accede al menú del usuario en Asaas.
-```
-Navega hasta Integraciones > Webhooks
-```
-
-2. En tu primera visita, verás un botón para crear tu primer Webhook. Haz clic en **"Crear Webhook"**.
-
-<img src="/docs/img/asaas_webhooks.png" alt="webhooks" />
-<br/>
-
-3. **Completa el formulario** con la siguiente información:
-   - El webhook debe marcarse como activo
+3. **Completa el formulario**:
+   - Deja el webhook activo
    - Nombre para el webhook
-   - URL que recibirá la información del evento: pega la **URL de Entrada** que copiaste de Mentorfy
-   - Correo electrónico para notificaciones en caso de errores de comunicación
-   - Versión de API V3
-   - Token de autenticación (la clave de API que copiaste de Asaas)
+   - URL do Webhook (URL del webhook): pega la **URL entrante** que copiaste de Mentorfy
+   - Correo para recibir avisos de error
+   - Versión de la API: V3
+   - Token de autenticação (token de autenticación): haz clic en **Gerar Token** (Generar token). No uses la clave de API aquí, [Asaas pide no hacerlo](https://docs.asaas.com/docs/sobre-os-webhooks). No necesitas pegar ese token en Mentorfy
    - Activa la cola de sincronización
-   - Tipo de envío Secuencial
+   - Tipo de envío: Sequencial (secuencial)
 
-<img src="/docs/img/asaas_adicionar_webhook.png" alt="Agregar Webhook" />
-<br/>
+<img src="/docs/img/asaas_adicionar_webhook.png" alt="Formulario Agregar Webhook en Asaas" />
 <br/>
 
-4. **Selecciona todos los eventos de Cobro**. Puedes consultar la lista completa de eventos en la documentación de Asaas.
+4. **Selecciona todos los eventos de Cobranças (cobros)**.
 
-<img src="/docs/img/asaas_adicionar_webhook_eventos.png" alt="Agregar Webhook" />
-<br/>
+<img src="/docs/img/asaas_adicionar_webhook_eventos.png" alt="Eventos de cobro en el webhook de Asaas" />
 <br/>
 
 5. **Guarda la configuración**.
 
-Puedes tener hasta 10 Webhooks configurados por cuenta, sin restricciones de dirección. También es posible editar o eliminar los Webhooks creados.
-
-<img src="/docs/img/asaas_webhooks_salvar.png" alt="Agregar Webhook" width="450" />
+<img src="/docs/img/asaas_webhooks_salvar.png" alt="Botón para guardar el webhook en Asaas" width="450" />
 <br/>
 
-## Probando la integración
+## Avisos que pueden aparecer en Mentorfy
 
-Después de configurar el webhook en Asaas y Mentorfy:
+### "Falta la clave de API de Asaas"
 
-1. Realiza una venta de prueba en Asaas.
-2. Verifica que el evento se reciba correctamente en Mentorfy.
-3. Confirma que el cliente aparezca en el recorrido y en la lista de clientes de Mentorfy.
+Esta etiqueta aparece en la pestaña **entrante**, al lado de una URL activa que no tiene la clave. Haz clic en **Editar** en la URL, pega la clave de API en **Webhook/clave API** y haz clic en **Guardar**.
 
-## Conclusión
+### "Esta es la clave del webhook. Pega aquí la clave de API de Asaas."
 
-Al completar estos pasos, la integración estará lista y podrás ver a tus clientes en el recorrido y en tu lista de clientes en Mentorfy.
+Pegaste el token del webhook, que empieza con `whsec_`. Vuelve a Asaas, genera la clave de API en **Integrações > Chaves de API** y pega esa clave en su lugar.
 
-Si tienes alguna duda, comunícate con nuestro soporte a través del chat en la plataforma o por correo electrónico a contato@mentorfy.io
+:::tip ¿Aparece "Usando la clave de la pestaña Claves"?
+Tu cuenta ya tiene una clave de Asaas guardada. Para usar una nueva, haz clic en **usa otra llave** y pégala.
+:::
 
-Para más información sobre webhooks en Asaas, consulta la [documentación oficial](https://docs.asaas.com/docs/create-new-webhook-via-web-application).
+## Prueba la integración
+
+1. Haz una venta de prueba en Asaas.
+2. Revisa que el cliente aparezca en **Mis clientes**, en Mentorfy, con el producto habilitado.
+
+:::info ¿Meses sin vender por Asaas?
+Asaas desactiva la clave de API después de 3 meses sin uso y la cancela definitivamente después de 6. [Mira cómo funciona en Asaas](https://docs.asaas.com/docs/chaves-de-api).
+:::
+
+Si tienes alguna duda, habla con nuestro soporte por el chat de la plataforma o por correo a contato@mentorfy.io.

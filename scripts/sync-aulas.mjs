@@ -23,6 +23,17 @@ const tracks = [...text.matchAll(/\{ key: "([^"]+)", title: "([^"]+)" \}/g)].map
   title: unescape(m[2]),
 }));
 
+// Lessons the docs must not repeat as the app catalog has them (c37095df): the multiple-choice step
+// no longer reads the Question Bank, so "Parte 2" teaches a path that is gone. Drop an entry here
+// when its video is re-recorded.
+const HIDDEN = new Set(['banco-p2-aula']);
+const OVERRIDES = {
+  'banco-questoes': {
+    title: 'Guarde as suas perguntas no Banco de Questões',
+    description: 'Crie categorias e questões, separadas por tema',
+  },
+};
+
 const lessons = [...text.matchAll(/^ {2}\{ slug: .*\},$/gm)].map(([row]) => ({
   slug: str(row, 'slug'),
   track: str(row, 'track'),
@@ -32,7 +43,9 @@ const lessons = [...text.matchAll(/^ {2}\{ slug: .*\},$/gm)].map(([row]) => ({
   external: /external: true/.test(row),
   durationSec: num(row, 'durationSec'),
   guid: str(row, 'bunnyGuid'),
-}));
+}))
+  .filter((l) => !HIDDEN.has(l.slug))
+  .map((l) => ({ ...l, ...OVERRIDES[l.slug] }));
 
 const libraryId = Number(text.match(/TUTORIALS_LIBRARY_ID = (\d+)/)?.[1]);
 const cdnHostname = text.match(/TUTORIALS_CDN_HOSTNAME = "([^"]+)"/)?.[1];

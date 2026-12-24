@@ -1,54 +1,71 @@
 ---
-title: Usa las preguntas del banco en una clase
-sidebar_label: Usar en una clase
+title: Crea un quiz en la clase
+sidebar_label: Quiz en la clase
 sidebar_position: 2
-description: Crea una etapa de opción múltiple en el editor de la mentoría y toma las preguntas de una categoría del Banco de preguntas.
+description: Agrega una etapa de opción múltiple a la clase, escribe las preguntas en ella y marca las respuestas correctas.
 ---
 
-Las preguntas del Banco se convierten en un quiz dentro de la clase, sin tener que escribir todo de nuevo. Tú eliges la categoría y cuántas preguntas va a responder el alumno.
+Escribes las preguntas en la propia etapa de opción múltiple. El alumno responde dentro de la clase y ve la nota al final.
 
-<Aula slug="banco-p2-aula" />
+:::info El Banco de preguntas no entra en el quiz
+Por ahora, las preguntas guardadas en el [Banco de preguntas](/docs/cursos/banco-de-questoes/) no se pueden usar en las clases. Escribe las preguntas directamente en la etapa.
+:::
 
 ## Paso a paso
 
 <Passos>
-  <Passo titulo={<>En el editor de la mentoría, haz clic en <strong>Agregar paso</strong> y ve hasta <strong>Actividades y evaluaciones</strong>.</>} />
-  <Passo titulo={<>Elige <strong>Perguntas de Múltipla Escolha</strong> (preguntas de opción múltiple) y haz clic en <strong>Agregar al curso</strong>.</>} />
-  <Passo titulo={<>Haz clic en <strong>Editar</strong> en la etapa y ponle un título.</>} />
-  <Passo titulo={<>En <strong>Categoría de pregunta</strong>, elige la categoría del banco.</>} />
-  <Passo titulo={<>En <strong>Número de preguntas</strong>, indica cuántas va a responder el alumno y haz clic en <strong>Guardar</strong>.</>}>
-    Debajo del campo aparece el máximo, que es el total de preguntas de la categoría.
-
-    ![Ventana Opción múltiple con la categoría Matemáticas y 5 preguntas, máximo 13](/img/guia/banco-p2-aula/08-quantidade.jpg)
+  <Passo titulo={<>En el editor de la mentoría, abre el módulo y haz clic en <strong>Adicionar etapa</strong> (Agregar etapa).</>} />
+  <Passo titulo={<>En <strong>Evaluación</strong>, haz clic en <strong>Perguntas de Múltipla Escolha</strong> (preguntas de opción múltiple).</>}>
+    La ventana de la etapa se abre enseguida.
   </Passo>
-  <Passo titulo={<>Haz clic en <strong>Guardar cambios</strong>, arriba en el editor.</>}>
-    Listo: el quiz ya está en la clase.
+  <Passo titulo={<>Escribe el <strong>Título de la etapa</strong>.</>}>
+    Es el nombre que verá el alumno.
+  </Passo>
+  <Passo titulo={<>En <strong>Preguntas</strong>, cambia el texto "Primeira pergunta" (Primera pregunta) por tu pregunta y completa las opciones.</>}>
+    ¿Necesitas más opciones? Haz clic en **Añadir opción**.
+  </Passo>
+  <Passo titulo={<>Haz clic en la letra de la opción correcta.</>}>
+    La letra se pone verde. Puedes marcar más de una.
+  </Passo>
+  <Passo titulo={<>Para continuar, haz clic en <strong>Añadir pregunta</strong> y repite.</>} />
+  <Passo titulo={<>En <strong>Ajustes</strong>, revisa la <strong>Nota mínima para aprobar</strong> y los <strong>Intentos</strong>.</>}>
+    La etapa empieza con 70% de aciertos y 3 intentos.
+  </Passo>
+  <Passo titulo={<>Haz clic en <strong>Guardar</strong>.</>}>
+    Listo: cuando aparezca el mensaje de éxito, el quiz ya está en la clase.
   </Passo>
 </Passos>
 
 ## Es bueno saber
 
-:::tip ¿Quieres preguntas solo para esta clase?
-En la misma etapa, usa **Crear preguntas manualmente** para escribir preguntas que no van al banco.
+:::tip ¿Solo quieres la opinión del alumno?
+Apaga **Exigir respuesta correcta**. Así no hay respuestas correctas ni incorrectas: cualquiera vale.
 :::
 
-:::info El quiz puede habilitar el siguiente módulo
-Un módulo se puede habilitar según el porcentaje de aciertos en las etapas de opción múltiple del módulo anterior. Si el módulo anterior no tiene quiz, el siguiente se habilita automáticamente.
+:::tip ¿Tienes una pregunta parecida?
+Usa **Duplicar pregunta**, el ícono de copia al lado de ella, y cambia solo lo que sea diferente.
 :::
 
 ## Preguntas frecuentes
 
 <details>
-<summary>Apareció "Recuento de preguntas no válidas". ¿Qué hago?</summary>
+<summary>Apareció "Algunas preguntas no tienen respuesta correcta". ¿Qué hago?</summary>
 
-El número tiene que ser de por lo menos 1 y como máximo el total de preguntas de la categoría. Baja el número o crea más preguntas en el Banco.
+Haz clic en la letra de la opción correcta en cada pregunta resaltada y guarda de nuevo. Si el quiz no tiene respuesta correcta, apaga **Exigir respuesta correcta**.
+
+</details>
+
+<details>
+<summary>Mi etapa usaba el Banco de preguntas. ¿Qué pasa con ella?</summary>
+
+El alumno ve las preguntas escritas en la propia etapa, no las del banco. Abre la etapa, revisa las preguntas, marca las respuestas correctas y haz clic en **Guardar**.
 
 </details>
 
 <details>
 <summary>¿Qué ve el alumno después de responder?</summary>
 
-Después de responder, el alumno ve la explicación que escribiste en la pregunta. Por eso vale la pena cuidarla. Mira [Guarda tus preguntas](/docs/cursos/banco-de-questoes/guardar-perguntas).
+Ve cuántas preguntas acertó y si aprobó. En **Ver revisão completa** (Ver revisión completa), ve las respuestas correctas. Si no aprobó, puede intentarlo de nuevo mientras le queden intentos.
 
 </details>
 
