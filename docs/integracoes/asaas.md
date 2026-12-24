@@ -84,7 +84,7 @@ Esse selo aparece na aba **Entrada**, ao lado de uma URL ativa que está sem a c
 
 Você colou o token do webhook, que começa com `whsec_`. Volte ao Asaas, gere a Chave de API em **Integrações > Chaves de API** e cole essa chave no lugar.
 
-:::tip Apareceu "Usando chave da aba Chaves"?
+:::tip Apareceu "Usando chave já salva"?
 A sua conta já tem uma chave do Asaas salva. Para usar uma nova, clique em **Outra chave** e cole.
 :::
 

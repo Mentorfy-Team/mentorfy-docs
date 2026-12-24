@@ -84,7 +84,7 @@ Esta etiqueta aparece en la pestaña **entrante**, al lado de una URL activa que
 
 Pegaste el token del webhook, que empieza con `whsec_`. Vuelve a Asaas, genera la clave de API en **Integrações > Chaves de API** y pega esa clave en su lugar.
 
-:::tip ¿Aparece "Usando la clave de la pestaña Claves"?
+:::tip ¿Aparece "Usando clave ya guardada"?
 Tu cuenta ya tiene una clave de Asaas guardada. Para usar una nueva, haz clic en **usa otra llave** y pégala.
 :::
 
