@@ -1,54 +1,71 @@
 ---
-title: Use the bank's questions in a lesson
-sidebar_label: Use in a lesson
+title: Create a quiz in a lesson
+sidebar_label: Quiz in a lesson
 sidebar_position: 2
-description: Create a multiple-choice step in the mentorship editor and pull the questions from a Question Bank category.
+description: Add a multiple-choice step to the lesson, write the questions in it, and mark the right answers.
 ---
 
-The Bank's questions become a quiz inside the lesson, without typing everything again. You choose the category and how many questions the student will answer.
+You write the questions in the multiple-choice step itself. The student answers inside the lesson and sees the score at the end.
 
-<Aula slug="banco-p2-aula" />
+:::info The Question Bank isn't part of the quiz
+For now, questions saved in the [Question Bank](/docs/cursos/banco-de-questoes/) can't be used in lessons. Write the questions directly in the step.
+:::
 
 ## Step by step
 
 <Passos>
-  <Passo titulo={<>In the mentorship editor, click <strong>Add step</strong> and go to <strong>Activities and Assessments</strong>.</>} />
-  <Passo titulo={<>Choose <strong>Perguntas de Múltipla Escolha</strong> (Multiple Choice Questions) and click <strong>Add to Course</strong>.</>} />
-  <Passo titulo={<>Click <strong>Edit</strong> on the step and give it a title.</>} />
-  <Passo titulo={<>In <strong>Question Category</strong>, choose the category from the bank.</>} />
-  <Passo titulo={<>In <strong>Number of Questions</strong>, say how many the student will answer and click <strong>Save</strong>.</>}>
-    Below the field you see the maximum, which is the total number of questions in the category.
-
-    ![Multiple Choice window with the Math category and 5 questions, maximum 13](/img/guia/banco-p2-aula/08-quantidade.jpg)
+  <Passo titulo={<>In the mentorship editor, open the module and click <strong>Adicionar etapa</strong> (Add step).</>} />
+  <Passo titulo={<>Under <strong>Assessment</strong>, click <strong>Perguntas de Múltipla Escolha</strong> (Multiple Choice Questions).</>}>
+    The step window opens right away.
   </Passo>
-  <Passo titulo={<>Click <strong>Save changes</strong>, at the top of the editor.</>}>
-    Done: the quiz is now in the lesson.
+  <Passo titulo={<>Write the <strong>Step title</strong>.</>}>
+    This is the name the student will see.
+  </Passo>
+  <Passo titulo={<>Under <strong>Questions</strong>, replace the text "Primeira pergunta" (First question) with your question and fill in the options.</>}>
+    Need more options? Click **Add option**.
+  </Passo>
+  <Passo titulo={<>Click the letter of the right option.</>}>
+    The letter turns green. You can mark more than one.
+  </Passo>
+  <Passo titulo={<>To continue, click <strong>Add question</strong> and repeat.</>} />
+  <Passo titulo={<>Under <strong>Settings</strong>, check the <strong>Minimum score to pass</strong> and the <strong>Attempts</strong>.</>}>
+    The step starts with 70% correct and 3 attempts.
+  </Passo>
+  <Passo titulo={<>Click <strong>Save</strong>.</>}>
+    Done: when the success message appears, the quiz is in the lesson.
   </Passo>
 </Passos>
 
 ## Good to know
 
-:::tip Want questions just for this lesson?
-In the same step, use **Create questions manually** to write questions that don't go into the bank.
+:::tip Just want the student's opinion?
+Turn off **Require the right answer**. Then there is no right or wrong: any answer counts.
 :::
 
-:::info A quiz can unlock the next module
-A module can be unlocked by the score in the Multiple Choice steps of the previous module. If the previous module has no quiz, the next one is unlocked automatically.
+:::tip Have a similar question?
+Use **Duplicate question**, the copy icon next to it, and change only what is different.
 :::
 
 ## Common questions
 
 <details>
-<summary>I got "Invalid question count". What do I do?</summary>
+<summary>I got a message that some questions have no right answer. What do I do?</summary>
 
-The number must be at least 1 and at most the total number of questions in the category. Lower the number or create more questions in the Bank.
+Click the letter of the right option in each highlighted question and save again. If the quiz has no right answer, turn off **Require the right answer**.
+
+</details>
+
+<details>
+<summary>My step used the Question Bank. What happens to it?</summary>
+
+The student sees the questions written in the step itself, not the ones from the bank. Open the step, check the questions, mark the right answers, and click **Save**.
 
 </details>
 
 <details>
 <summary>What does the student see after answering?</summary>
 
-After answering, the student sees the explanation you wrote in the question. That's why it's worth putting care into it. See [Save your questions](/docs/cursos/banco-de-questoes/guardar-perguntas).
+They see how many questions they got right and whether they passed. In **Ver revisão completa** (See full review), they see the right answers. If they didn't pass, they can try again while they have attempts left.
 
 </details>
 
