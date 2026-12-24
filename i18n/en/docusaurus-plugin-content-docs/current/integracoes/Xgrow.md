@@ -41,9 +41,7 @@ Navigate to Resources > Integrations > New integration.
 <br/>
 <br/>
     
-- Xgrow key: this is the code/token you must register in Mentorfy under **Integrations > Keys**, linking it to the Xgrow platform. After entering the key, save the configuration.
-<br/>
-<img src="/docs/img/Integração-Xgrow7.png" alt="Insert the Xgrow token in Mentorfy" /> 
+- Xgrow key: copy the code/token and paste it in Mentorfy, in the **Webhook / API Key** field of the Incoming URL you created (in **Integrations > Inbound**, click **Edit**). Then click **Save**.
 <br/>
 <br/>
 6. After the integration is successfully registered, click "view actions".

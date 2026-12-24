@@ -84,7 +84,7 @@ This badge appears on the **Inbound** tab, next to an active URL that has no key
 
 You pasted the webhook token, which starts with `whsec_`. Go back to Asaas, generate the API key in **Integrações > Chaves de API**, and paste that key instead.
 
-:::tip Do you see "Using key from Keys tab"?
+:::tip Do you see "Using saved key"?
 Your account already has an Asaas key saved. To use a new one, click **Use another key** and paste it.
 :::
 

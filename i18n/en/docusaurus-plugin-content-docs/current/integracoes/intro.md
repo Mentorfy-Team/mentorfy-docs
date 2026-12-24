@@ -6,7 +6,7 @@ import VideoEmbed from '@site/src/components/IframeVideo/VideoEmbed';
 
 # Integrations
 
-The Integrations area allows you to configure webhooks and connections with external platforms. Settings are organized in the following tabs: **Incoming, Outgoing, Automations, Keys, Widgets, and Logs**.
+The Integrations area allows you to configure webhooks and connections with external platforms. Settings are organized in the following tabs: **Incoming, Outgoing, Automations, Widgets, and Logs**.
 
 ---
 
@@ -34,6 +34,8 @@ Click **"+ New URL"** in the upper right corner. A form will appear with the fol
 **Access Duration (days):** Optional field. If filled in, defines how many days the student will have access to the product after purchase, overriding the default expiration configured on the product.
 
 * Example: *30*
+
+**Webhook / API Key (if required):** Paste the key or token from the sales platform. Each Incoming URL has its own. If your account already has a saved key for the platform, the form shows **"Using saved key"**. To change it, click **"Use another key"** and paste the new one.
 
 **Products to Release:** Select which products will be automatically released when the webhook is received. Use the search field to locate them quickly.
 
@@ -282,50 +284,11 @@ After configuring the flow, click **"Create Automation"** to save.
 
 ---
 
-## **Keys — Security Keys**
-
-Security Keys are tokens used to validate the authenticity of webhooks received from payment gateways, ensuring that only legitimate requests are processed by the platform.
-
-![Security Keys](/img/integracoes/intro-9.png)
-
-### **How to integrate with payment gateways**
-
-At the top of the page, you will find the **webhook URL** for your Mentorfy account. This is the URL that must be registered in your payment gateway so that it sends notifications correctly.
-
-Click the copy icon next to the URL to copy it quickly.
-
-The platform also offers specific instruction links for each gateway. Click the name of the desired platform to access the step-by-step configuration guide: Hotmart, Kiwify, Eduzz, Stripe, Asaas, Greenn, Hubla, Cakto, Kirvano, Pagar.me, Payt, Herospark, DM Guru, Xgrow, and Voomp.
-
-### **How to create a New Security Key**
-
-Click **"+ New Key"** in the upper right corner. The form displays the following fields:
-
-![New Key](/img/integracoes/intro-10.png)
-
-**Platform:** Select the payment gateway to which the key will be linked. Available platforms: Hotmart, Kiwify, Eduzz, Greenn, HeroSpark, PerfectPay, Kirvano, Cakto, Hubla, Asaas, Pagar.me, Payt, Voomp, Xgrow, and Stripe.
-
-**Secret Key:** Paste the token provided by the payment gateway in the indicated field. If the gateway does not provide a token, click the refresh icon to **generate a random key** automatically.
-
-After filling in the form, click **"Create"** to save the key.
-
-### **Managing existing Keys**
-
-Each registered key displays the platform name, the creation date, and the token partially hidden for security.
-
-The available actions are:
-
-* **View** — temporarily displays the full token  
-* **Copy** — copies the token to the clipboard  
-* **Edit** — changes the key settings  
-* **Delete** — permanently removes the key
-
----
-
 ## **Widgets — Embedded Codes**
 
 The Widgets tab allows you to add scripts and external codes that will be loaded in the student area. Use it to integrate tools such as support chat, tracking pixels, analytics widgets, and much more.
 
-![Keys List](/img/integracoes/intro-11.png)
+![Code list](/img/integracoes/intro-11.png)
 
 ### **How to add a new code**
 

@@ -6,7 +6,7 @@ import VideoEmbed from '@site/src/components/IframeVideo/VideoEmbed';
 
 # Integraciones
 
-El área de Integraciones permite configurar webhooks y conexiones con plataformas externas. Las configuraciones están organizadas en las pestañas: **Entrada, Salida, Automatizaciones, Claves, Widgets y Registros**.
+El área de Integraciones permite configurar webhooks y conexiones con plataformas externas. Las configuraciones están organizadas en las pestañas: **Entrada, Salida, Automatizaciones, Widgets y Registros**.
 
 ---
 
@@ -34,6 +34,8 @@ Haga clic en **"+ Nueva URL"** en la esquina superior derecha. Se mostrará un f
 **Duración del Acceso (días):** Campo opcional. Si se completa, define cuántos días tendrá acceso el estudiante al producto después de la compra, reemplazando la expiración predeterminada configurada en el producto.
 
 * Ejemplo: *30*
+
+**Webhook/clave API (si es necesario):** Pegue la clave o el token de la plataforma de ventas. Cada URL de Entrada tiene el suyo. Si su cuenta ya tiene una clave guardada para la plataforma, el formulario muestra **"Usando clave ya guardada"**. Para cambiarla, haga clic en **"usa otra llave"** y pegue la nueva.
 
 **Productos a Liberar:** Seleccione qué productos se liberarán automáticamente cuando se reciba el webhook. Use el campo de búsqueda para localizarlos rápidamente.
 
@@ -282,50 +284,11 @@ Después de configurar el flujo, haga clic en **"Crear Automatización"** para g
 
 ---
 
-## **Claves — Claves de Seguridad**
-
-Las Claves de Seguridad son tokens utilizados para validar la autenticidad de los webhooks recibidos de los gateways de pago, garantizando que solo las solicitudes legítimas sean procesadas por la plataforma.
-
-![Claves de Seguridad](/img/integracoes/intro-9.png)
-
-### **Cómo integrar con gateways de pago**
-
-En la parte superior de la página, encontrará la **URL del webhook** de su cuenta en Mentorfy. Esta es la URL que debe registrarse en su gateway de pago para que envíe las notificaciones correctamente.
-
-Haga clic en el ícono de copiar junto a la URL para copiarla rápidamente.
-
-La plataforma también ofrece enlaces de instrucciones específicos para cada gateway. Haga clic en el nombre de la plataforma deseada para acceder al paso a paso de configuración: Hotmart, Kiwify, Eduzz, Stripe, Asaas, Greenn, Hubla, Cakto, Kirvano, Pagar.me, Payt, Herospark, DM Guru, Xgrow y Voomp.
-
-### **Cómo crear una Nueva Clave de Seguridad**
-
-Haga clic en **"+ Nueva Clave"** en la esquina superior derecha. El formulario muestra los siguientes campos:
-
-![Nueva Clave](/img/integracoes/intro-10.png)
-
-**Plataforma:** Seleccione el gateway de pago al que se vinculará la clave. Plataformas disponibles: Hotmart, Kiwify, Eduzz, Greenn, HeroSpark, PerfectPay, Kirvano, Cakto, Hubla, Asaas, Pagar.me, Payt, Voomp, Xgrow y Stripe.
-
-**Clave Secreta:** Pegue el token proporcionado por el gateway de pago en el campo indicado. Si el gateway no proporciona un token, haga clic en el ícono de actualizar para **generar una clave aleatoria** automáticamente.
-
-Después de completar el formulario, haga clic en **"Crear"** para guardar la clave.
-
-### **Gestión de Claves existentes**
-
-Cada clave registrada muestra el nombre de la plataforma, la fecha de creación y el token parcialmente oculto por seguridad.
-
-Las acciones disponibles son:
-
-* **Ver** — muestra el token completo temporalmente  
-* **Copiar** — copia el token al portapapeles  
-* **Editar** — modifica la configuración de la clave  
-* **Eliminar** — elimina la clave permanentemente
-
----
-
 ## **Widgets — Códigos Embebidos**
 
 La pestaña Widgets permite agregar scripts y códigos externos que se cargarán en el área del estudiante. Úsela para integrar herramientas como chat de atención, píxeles de seguimiento, widgets de analytics y mucho más.
 
-![Lista de Claves](/img/integracoes/intro-11.png)
+![Lista de códigos](/img/integracoes/intro-11.png)
 
 ### **Cómo agregar un nuevo código**
 

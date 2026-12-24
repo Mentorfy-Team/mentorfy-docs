@@ -63,16 +63,12 @@ Trate o API token como uma senha: ele dá acesso aos dados da sua conta Pipedriv
 
 ## 3. Informar o API token na Mentorfy
 
-Volte à URL de Entrada criada no passo 1 (use a ação **Editar**) e cole o **API token da Pipedrive** no campo de **chave/token de segurança**.
+Volte à URL de Entrada criada no passo 1 (use a ação **Editar**) e cole o **API token da Pipedrive** no campo **Webhook / API Key**.
 
 <img src="/docs/img/pipedrive_chave_mentorfy.png" width="520" alt="Campo de chave de segurança na URL de Entrada da Mentorfy" decoding="async" loading="lazy" />
 
 <br/>
 <br/>
-
-:::tip
-Você também pode cadastrar o token uma única vez na aba **Integrações > Chaves** e vinculá-lo à URL de Entrada, em vez de colá-lo diretamente na URL. Veja [Chaves de Segurança](/docs/integracoes/intro).
-:::
 
 Salve as alterações.
 

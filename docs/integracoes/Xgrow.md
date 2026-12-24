@@ -41,9 +41,7 @@ Navegue até Recursos > Integrações > Nova integração.
 <br/>
 <br/>
     
-- Chave da Xgrow: é o código/token que você deve cadastrar na Mentorfy em **Integrações > Chaves**, vinculando à plataforma Xgrow. Depois de inserir a chave, salve a configuração.
-<br/>
-<img src="/docs/img/Integração-Xgrow7.png" alt="Inserir o token da Xgrow na Mentorfy" /> 
+- Chave da Xgrow: copie o código/token e cole na Mentorfy, no campo **Webhook / API Key** da URL de Entrada que você criou (em **Integrações > Entrada**, clique em **Editar**). Depois, clique em **Salvar**.
 <br/>
 <br/>
 6. Após integração cadastrada com sucesso, entre em "visualizar ações". 
