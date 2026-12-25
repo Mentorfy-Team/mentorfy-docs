@@ -1,8 +1,11 @@
 ---
+displayed_sidebar: tutorialSidebar
 sidebar_position: 1
 ---
 
 # Herospark
+
+<IntegracaoIndisponivel />
 
 Siga esse passo a passo para integrar seu fluxo de vendas ao fluxo de entrega Mentorfy.
 

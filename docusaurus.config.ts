@@ -17,6 +17,8 @@ const legalLinks =
         privacy: 'https://mentorfy.io/docs/privacy-policy',
       };
 
+const indisponiveis: string[] = require('./src/data/integracoes-indisponiveis');
+
 const config: Config = {
   title: 'Documentação Mentorfy',
   tagline: 'De mentores para mentores.',
@@ -89,6 +91,15 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
+          // Tira do menu (e da lista da categoria) os guias de plataforma indisponível.
+          async sidebarItemsGenerator({defaultSidebarItemsGenerator, ...args}) {
+            const items = await defaultSidebarItemsGenerator(args);
+            const visiveis = (lista: typeof items): typeof items =>
+              lista
+                .filter((i) => !(i.type === 'doc' && indisponiveis.includes(i.id)))
+                .map((i) => (i.type === 'category' ? {...i, items: visiveis(i.items as typeof items)} : i));
+            return visiveis(items);
+          },
           sidebarCollapsible: true,
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.

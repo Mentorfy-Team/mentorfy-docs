@@ -1,8 +1,11 @@
 ---
+displayed_sidebar: tutorialSidebar
 sidebar_position: 6
 ---
 
 # Xgrow
+
+<IntegracaoIndisponivel />
 
 Follow this step-by-step guide to integrate your sales flow with the Mentorfy delivery flow using Xgrow.
 

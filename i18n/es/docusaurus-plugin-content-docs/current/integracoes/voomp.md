@@ -1,8 +1,11 @@
 ---
+displayed_sidebar: tutorialSidebar
 sidebar_position: 7
 ---
 
 # Voomp
+
+<IntegracaoIndisponivel />
 
 Sigue este paso a paso para integrar tu flujo de ventas con el flujo de entrega de Mentorfy usando Voomp.
 
