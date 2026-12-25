@@ -1,8 +1,11 @@
 ---
+displayed_sidebar: tutorialSidebar
 sidebar_position: 6
 ---
 
 # Xgrow
+
+<IntegracaoIndisponivel />
 
 Siga este passo a passo para integrar seu fluxo de vendas ao fluxo de entrega Mentorfy usando a Xgrow.
 

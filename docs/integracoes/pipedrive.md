@@ -1,8 +1,11 @@
 ---
+displayed_sidebar: tutorialSidebar
 sidebar_position: 11
 ---
 
 # Pipedrive
+
+<IntegracaoIndisponivel />
 
 A integração com a **Pipedrive** permite que negócios (*deals*) marcados como **Ganho** no seu CRM liberem automaticamente o acesso do cliente na Mentorfy. Assim que um negócio é fechado na Pipedrive, a Mentorfy cria o cliente e libera os produtos, categorias ou turmas configurados.
 
