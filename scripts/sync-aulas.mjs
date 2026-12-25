@@ -26,7 +26,8 @@ const tracks = [...text.matchAll(/\{ key: "([^"]+)", title: "([^"]+)" \}/g)].map
 // Lessons the docs must not repeat as the app catalog has them (c37095df): the multiple-choice step
 // no longer reads the Question Bank, so "Parte 2" teaches a path that is gone. Drop an entry here
 // when its video is re-recorded.
-const HIDDEN = new Set(['banco-p2-aula']);
+// The two Storage lessons show the old screen (94a123da): hidden until they are re-recorded.
+const HIDDEN = new Set(['banco-p2-aula', 'armazenamento', 'armazenamento-p2-pastas']);
 const OVERRIDES = {
   'banco-questoes': {
     title: 'Guarde as suas perguntas no Banco de Questões',
