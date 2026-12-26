@@ -219,26 +219,6 @@
       "guid": "0d546b4d-5c81-4603-80de-18d285b53a31"
     },
     {
-      "slug": "armazenamento",
-      "track": "conteudo",
-      "title": "Suba os vídeos das suas aulas",
-      "description": "No Armazenamento, a biblioteca de vídeos e arquivos",
-      "route": "/mentor/mentorias/armazenamento",
-      "external": false,
-      "durationSec": 37,
-      "guid": "98eefb0b-30d7-4a03-9191-15bde0d898a6"
-    },
-    {
-      "slug": "armazenamento-p2-pastas",
-      "track": "conteudo",
-      "title": "Armazenamento · Parte 2: organize em pastas",
-      "description": "Cada curso com a sua pasta, sem vídeo perdido",
-      "route": "/mentor/mentorias/armazenamento",
-      "external": false,
-      "durationSec": 34,
-      "guid": "6236b1d0-9254-40b3-947b-fd92cdba87a4"
-    },
-    {
       "slug": "certificados",
       "track": "conteudo",
       "title": "Entregue certificados automáticos",

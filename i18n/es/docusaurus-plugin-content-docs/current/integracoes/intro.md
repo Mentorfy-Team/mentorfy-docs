@@ -26,10 +26,6 @@ Haga clic en **"+ Nueva URL"** en la esquina superior derecha. Se mostrará un f
 
 **Pasarela de pago:** Selecciona la plataforma de origen de la venta. Pasarelas disponibles: Hotmart, Kiwify, Eduzz, Greenn, Cakto, Asaas, Stripe, Guru, CambioReal, LastLink, TMB, EasyFlow y Genérico.
 
-**URL de webhook:** Se arma sola a partir del nombre y de la pasarela, sin campo para completar. Es el enlace que copias y pegas en la plataforma de venta, con este formato:
-
-`https://api.mentorfy.io/api/v1/webhooks/tu-codigo/curso-marketing-hotmart?gateway=hotmart`
-
 **Duración del Acceso (días):** Campo opcional. Si se completa, define cuántos días tendrá acceso el estudiante al producto después de la compra, reemplazando la expiración predeterminada configurada en el producto.
 
 * Ejemplo: *30*
@@ -42,7 +38,9 @@ Haga clic en **"+ Nueva URL"** en la esquina superior derecha. Se mostrará un f
 
 **Grupos independientes** y **Etiquetas automáticas** (opcionales): agrega a quien compre a un grupo y márcalo con etiquetas en Mis clientes.
 
-Después de completar el formulario, haga clic en **"Crear"** para generar la URL.
+Después de elegir un producto, aparece también **Grupos por Producto** (opcional), para definir el grupo de cada uno.
+
+Después de completar el formulario, haga clic en **"Crear"**. La dirección de la URL aparece en la lista de URLs de Entrada: use la acción **Copiar** y péguela en la plataforma de venta.
 
 ![Formulario Nueva URL de entrada](/img/integracoes/intro-2.png)
 

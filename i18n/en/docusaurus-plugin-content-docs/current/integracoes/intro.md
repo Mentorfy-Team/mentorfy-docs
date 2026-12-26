@@ -26,10 +26,6 @@ Click **"+ New URL"** in the upper right corner. A form will appear with the fol
 
 **Payment Gateway:** Select the sales source platform. Available gateways: Hotmart, Kiwify, Eduzz, Greenn, Cakto, Asaas, Stripe, Guru, CambioReal, LastLink, TMB, EasyFlow, and Generic (shown as "Genérico").
 
-**Webhook URL:** Built automatically from the name and the gateway, with no field to fill in. This is the link you copy and paste into the sales platform, in this format:
-
-`https://api.mentorfy.io/api/v1/webhooks/your-code/curso-marketing-hotmart?gateway=hotmart`
-
 **Access Duration (days):** Optional field. If filled in, defines how many days the student will have access to the product after purchase, overriding the default expiration configured on the product.
 
 * Example: *30*
@@ -42,7 +38,9 @@ Click **"+ New URL"** in the upper right corner. A form will appear with the fol
 
 **Independent groups** and **Automatic tags** (optional): add whoever buys to a group and tag them in My clients.
 
-After filling in the form, click **"Create"** to generate the URL.
+After you choose a product, **Groups by Product** (optional) also appears, to set the group for each one.
+
+Once you have filled it in, click **"Create"**. The URL address shows up in the list of Incoming URLs: use the **Copy** action and paste it into the sales platform.
 
 ![New Incoming URL form](/img/integracoes/intro-2.png)
 
