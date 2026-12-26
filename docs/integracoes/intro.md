@@ -6,7 +6,7 @@ import VideoEmbed from '../../src/components/IframeVideo/VideoEmbed';
 
 # Integrações
 
-A área de Integrações permite configurar webhooks e conexões com plataformas externas. As configurações estão organizadas nas abas: **Entrada, Saída, Automações, Widgets e Logs**.
+A área de Integrações permite configurar webhooks e conexões com plataformas externas. As configurações estão organizadas nas abas: **Entrada, Saída, Automações, Widgets, Agendafy, Zoom, Google Meet, API Key e Assistentes de IA**. O histórico de eventos abre pelo botão [**Histórico**](#historico), no canto superior direito.
 
 ---
 
@@ -330,11 +330,13 @@ Após preencher, clique em **"Criar"** para salvar.
 
 ---
 
-## **Logs — Logs de Eventos**
+## **Histórico — Logs de Eventos** {#historico}
 
-A aba Logs oferece visibilidade completa sobre todos os eventos processados pelas integrações, permitindo monitorar sucessos, falhas e o status em tempo real da fila de webhooks.
+O histórico oferece visibilidade completa sobre todos os eventos processados pelas integrações, permitindo monitorar sucessos, falhas e o status em tempo real da fila de webhooks.
 
-![Logs](/img/integracoes/intro-13.png)
+Para abrir, clique no botão **Histórico** (ícone de relógio), no canto superior direito, ao lado de **Ver tutoriais**. Clique nele de novo para fechar.
+
+![Histórico de eventos](/img/integracoes/intro-13.png)
 
 ### **Fila de Webhooks**
 
@@ -361,7 +363,7 @@ Quando um novo evento é recebido, o modo ao vivo é ativado automaticamente.
 
 ### **Eventos por Dia**
 
-Gráfico que exibe a distribuição de eventos nos últimos 30 dias, com linhas separadas para **Falha** e **Sucesso**. Use o seletor no canto superior direito para ajustar o período visualizado.
+Gráfico que exibe a distribuição de eventos com linhas separadas para **Falha** e **Sucesso**. Ele abre nos últimos 7 dias; use o seletor no canto do gráfico para ver 7, 14 ou 30 dias.
 
 ### **Logs de Eventos**
 
@@ -371,17 +373,18 @@ Tabela detalhada com o histórico de todos os eventos disparados:
 | ----- | ----- |
 | **Data** | Data e hora do evento |
 | **Evento** | Tipo do evento disparado |
-| **Direção** | Entrada ou Saída |
+| **Direção** | Entrada, Saída ou Automação |
+| **Gateway** | Plataforma de venda de origem, quando houver |
 | **Cliente** | E-mail do cliente relacionado ao evento |
-| **Status** | Sucesso ou Falha |
+| **Status** | Situação do evento, como Sucesso ou Falha |
 | **Tempo** | Tempo de resposta em milissegundos |
 | **Webhook** | Nome da integração que processou o evento |
 
 **Filtros disponíveis:**
 
 * **Pesquisar por e-mail** — localiza eventos de um cliente específico  
-* **Filtro de tipo** — filtra por tipo de evento  
-* **Filtro de status** — filtra por integração específica
+* **Status** — Todos, Sucesso, Falha, Pendente ou Tentando  
+* **Direção** — Todas, Saída, Entrada ou Automação
 
-Clique em qualquer linha da tabela para expandir os detalhes do evento. Clique no ícone de atualizar no canto superior direito para recarregar os logs manualmente.
+Clique em qualquer linha da tabela para expandir os detalhes do evento. Clique no ícone de atualizar, no topo da tabela, para recarregar os logs manualmente.
 
