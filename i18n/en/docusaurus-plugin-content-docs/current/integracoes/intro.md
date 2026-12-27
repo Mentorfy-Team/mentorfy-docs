@@ -6,7 +6,7 @@ import VideoEmbed from '@site/src/components/IframeVideo/VideoEmbed';
 
 # Integrations
 
-The Integrations area allows you to configure webhooks and connections with external platforms. Settings are organized in the following tabs: **Incoming, Outgoing, Automations, Widgets, and Logs**.
+The Integrations area allows you to configure webhooks and connections with external platforms. Settings are organized in the following tabs: **Inbound, Outbound, Automations, Widgets, Agendafy, Zoom, Google Meet, API Key, and AI assistants**. The event history opens with the [**History**](#historico) button, in the upper right corner.
 
 ---
 
@@ -330,11 +330,13 @@ After filling in the form, click **"Create"** to save.
 
 ---
 
-## **Logs — Event Logs**
+## **History — Event Logs** {#historico}
 
-The Logs tab provides complete visibility into all events processed by the integrations, allowing you to monitor successes, failures, and the real-time status of the webhook queue.
+The history provides complete visibility into all events processed by the integrations, allowing you to monitor successes, failures, and the real-time status of the webhook queue.
 
-![Logs](/img/integracoes/intro-13.png)
+To open it, click the **History** button (clock icon) in the upper right corner, next to **View tutorials**. Click it again to close it.
+
+![Event history](/img/integracoes/intro-13.png)
 
 ### **Webhook Queue**
 
@@ -361,7 +363,7 @@ When a new event is received, live mode is activated automatically.
 
 ### **Events per Day**
 
-Chart displaying the distribution of events over the last 30 days, with separate lines for **Failure** and **Success**. Use the selector in the upper right corner to adjust the displayed period.
+Chart displaying the distribution of events with separate lines for **Failed** and **Success**. It opens on the last 7 days; use the selector in the corner of the chart to view 7, 14, or 30 days.
 
 ### **Event Logs**
 
@@ -371,16 +373,17 @@ Detailed table with the history of all triggered events:
 | ----- | ----- |
 | **Date** | Event date and time |
 | **Event** | Type of event triggered |
-| **Direction** | Incoming or Outgoing |
+| **Direction** | Inbound, Outbound, or Automation |
+| **Gateway** | Source sales platform, when there is one |
 | **Client** | Email of the client related to the event |
-| **Status** | Success or Failure |
+| **Status** | Event status, such as Success or Failed |
 | **Time** | Response time in milliseconds |
 | **Webhook** | Name of the integration that processed the event |
 
 **Available filters:**
 
 * **Search by email** — finds events for a specific client  
-* **Type filter** — filters by event type  
-* **Status filter** — filters by specific integration
+* **Status** — All, Success, Failed, Pending, or Retrying  
+* **Direction** — All, Outbound, Inbound, or Automation
 
-Click on any row in the table to expand the event details. Click the refresh icon in the upper right corner to manually reload the logs.
+Click on any row in the table to expand the event details. Click the refresh icon at the top of the table to manually reload the logs.

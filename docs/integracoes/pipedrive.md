@@ -114,7 +114,7 @@ A Mentorfy só age quando o negócio entra no status **Ganho** (libera o acesso)
 Após configurar o webhook na Pipedrive e a URL de Entrada na Mentorfy:
 
 1. Na Pipedrive, mova um negócio de teste para o status **Ganho** (ou marque-o como ganho).
-2. Verifique se o evento aparece em **Integrações > Logs** na Mentorfy.
+2. Verifique se o evento aparece em **Integrações > Histórico** na Mentorfy.
 3. Confirme se o cliente (a pessoa vinculada ao negócio) aparece na jornada e na lista de clientes da Mentorfy, com o acesso liberado.
 4. Se o acesso não for liberado, confira:
    - se a **URL de Entrada** cadastrada na Pipedrive está correta;

@@ -6,7 +6,7 @@ import VideoEmbed from '@site/src/components/IframeVideo/VideoEmbed';
 
 # Integraciones
 
-El área de Integraciones permite configurar webhooks y conexiones con plataformas externas. Las configuraciones están organizadas en las pestañas: **Entrada, Salida, Automatizaciones, Widgets y Registros**.
+El área de Integraciones permite configurar webhooks y conexiones con plataformas externas. Las configuraciones están organizadas en las pestañas: **Entrante, Saliente, Automatizaciones, Widgets, Agendafy, Zoom, Google Meet, API Key y Asistentes de IA**. El historial de eventos se abre con el botón [**Historia**](#historico), en la esquina superior derecha.
 
 ---
 
@@ -330,11 +330,13 @@ Después de completar el formulario, haga clic en **"Crear"** para guardar.
 
 ---
 
-## **Registros — Registros de Eventos**
+## **Historia — Registros de Eventos** {#historico}
 
-La pestaña Registros ofrece visibilidad completa sobre todos los eventos procesados por las integraciones, permitiendo monitorear éxitos, fallos y el estado en tiempo real de la cola de webhooks.
+El historial ofrece visibilidad completa sobre todos los eventos procesados por las integraciones, permitiendo monitorear éxitos, fallos y el estado en tiempo real de la cola de webhooks.
 
-![Registros](/img/integracoes/intro-13.png)
+Para abrirlo, haga clic en el botón **Historia** (ícono de reloj), en la esquina superior derecha, junto a **Ver tutoriales**. Haga clic de nuevo para cerrarlo.
+
+![Historial de eventos](/img/integracoes/intro-13.png)
 
 ### **Cola de Webhooks**
 
@@ -361,7 +363,7 @@ Cuando se recibe un nuevo evento, el modo en vivo se activa automáticamente.
 
 ### **Eventos por Día**
 
-Gráfico que muestra la distribución de eventos en los últimos 30 días, con líneas separadas para **Fallo** y **Éxito**. Use el selector en la esquina superior derecha para ajustar el período visualizado.
+Gráfico que muestra la distribución de eventos con líneas separadas para **Fallido** y **Éxito**. Se abre en los últimos 7 días; use el selector en la esquina del gráfico para ver 7, 14 o 30 días.
 
 ### **Registros de Eventos**
 
@@ -371,16 +373,17 @@ Tabla detallada con el historial de todos los eventos activados:
 | ----- | ----- |
 | **Fecha** | Fecha y hora del evento |
 | **Evento** | Tipo de evento activado |
-| **Dirección** | Entrada o Salida |
+| **Dirección** | Entrante, Saliente o Automatización |
+| **Puerta de enlace** | Plataforma de venta de origen, cuando la hay |
 | **Cliente** | Correo electrónico del cliente relacionado con el evento |
-| **Estado** | Éxito o Fallo |
+| **Estado** | Situación del evento, como Éxito o Fallido |
 | **Tiempo** | Tiempo de respuesta en milisegundos |
 | **Webhook** | Nombre de la integración que procesó el evento |
 
 **Filtros disponibles:**
 
 * **Buscar por correo electrónico** — localiza eventos de un cliente específico  
-* **Filtro de tipo** — filtra por tipo de evento  
-* **Filtro de estado** — filtra por integración específica
+* **Estado** — Todos, Éxito, Fallido, Pendiente o Reintentando  
+* **Dirección** — Todos, Saliente, Entrante o Automatización
 
-Haga clic en cualquier fila de la tabla para expandir los detalles del evento. Haga clic en el ícono de actualizar en la esquina superior derecha para recargar los registros manualmente.
+Haga clic en cualquier fila de la tabla para expandir los detalles del evento. Haga clic en el ícono de actualizar, en la parte superior de la tabla, para recargar los registros manualmente.
