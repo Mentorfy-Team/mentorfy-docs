@@ -6,7 +6,7 @@ import VideoEmbed from '@site/src/components/IframeVideo/VideoEmbed';
 
 # Integraciones
 
-El área de Integraciones permite configurar webhooks y conexiones con plataformas externas. Las configuraciones están organizadas en las pestañas: **Entrante, Saliente, Automatizaciones, Widgets, Agendafy, Zoom, Google Meet, API Key y Asistentes de IA**. El historial de eventos se abre con el botón [**Historia**](#historico), en la esquina superior derecha.
+El área de Integraciones permite configurar webhooks y conexiones con plataformas externas. Las configuraciones están organizadas en las pestañas: **Entrada, Salida, Automatizaciones, Widgets, Agendafy, Zoom, Google Meet, API Key y Asistentes de IA**. El historial de eventos se abre con el botón [**Historial**](#historico), en la esquina superior derecha.
 
 ---
 
@@ -30,11 +30,11 @@ Haga clic en **"+ Nueva URL"** en la esquina superior derecha. Se mostrará un f
 
 * Ejemplo: *30*
 
-**Webhook/clave API (si es necesario):** Pegue la clave o el token de la plataforma de ventas. Cada URL de Entrada tiene el suyo. Si su cuenta ya tiene una clave guardada para la plataforma, el formulario muestra **"Usando clave ya guardada"**. Para cambiarla, haga clic en **"usa otra llave"** y pegue la nueva.
+**Webhook/clave API (si es necesario):** Pegue la clave o el token de la plataforma de ventas. Cada URL de Entrada tiene el suyo. Si su cuenta ya tiene una clave guardada para la plataforma, el formulario muestra **"Usando clave ya guardada"**. Para cambiarla, haga clic en **"Usar otra clave"** y pegue la nueva.
 
-**Productos a Liberar:** Seleccione qué productos se liberarán automáticamente cuando se reciba el webhook. Use el campo de búsqueda para localizarlos rápidamente.
+**Productos para liberar:** Seleccione qué productos se liberarán automáticamente cuando se reciba el webhook. Use el campo de búsqueda para localizarlos rápidamente.
 
-**Categorías a Liberar:** Seleccione qué categorías de productos serán liberadas. También tiene campo de búsqueda.
+**Categorías para liberar:** Seleccione qué categorías de productos serán liberadas. También tiene campo de búsqueda.
 
 **Grupos independientes** y **Etiquetas automáticas** (opcionales): agrega a quien compre a un grupo y márcalo con etiquetas en Mis clientes.
 
@@ -53,7 +53,7 @@ Las acciones disponibles para cada URL son:
 * **Copiar** — copia el endpoint al portapapeles  
 * **Desactivar** — suspende temporalmente la integración  
 * **Editar** — modifica la configuración de la URL  
-* **Eliminar** — elimina la integración permanentemente
+* **Quitar** — elimina la integración permanentemente
 
 ![Gestión de URLs de Entrada](/img/integracoes/intro-3.png)
 
@@ -97,7 +97,7 @@ Haga clic en **"+ Nuevo Webhook"** en la esquina superior derecha. El formulario
 
 Puede seleccionar múltiples eventos para un mismo webhook.
 
-**Headers Personalizados (opcional):** Agregue encabezados personalizados a la solicitud ingresando la **Clave** y el **Valor** y haciendo clic en **"Agregar"**. Útil para autenticación en APIs externas.
+**Encabezados personalizados (opcional):** Agregue encabezados personalizados a la solicitud ingresando la **Clave** y el **Valor** y haciendo clic en **"Añadir"**. Útil para autenticación en APIs externas.
 
 Después de completar el formulario, haga clic en **"Crear"** para guardar el webhook.
 
@@ -111,7 +111,7 @@ Las acciones disponibles son:
 
 * **Desactivar** — suspende temporalmente el envío del webhook  
 * **Editar** — modifica la configuración  
-* **Eliminar** — elimina el webhook permanentemente
+* **Quitar** — elimina el webhook permanentemente
 
 ---
 
@@ -330,11 +330,11 @@ Después de completar el formulario, haga clic en **"Crear"** para guardar.
 
 ---
 
-## **Historia — Registros de Eventos** {#historico}
+## **Historial — Registros de Eventos** {#historico}
 
 El historial ofrece visibilidad completa sobre todos los eventos procesados por las integraciones, permitiendo monitorear éxitos, fallos y el estado en tiempo real de la cola de webhooks.
 
-Para abrirlo, haga clic en el botón **Historia** (ícono de reloj), en la esquina superior derecha, junto a **Ver tutoriales**. Haga clic de nuevo para cerrarlo.
+Para abrirlo, haga clic en el botón **Historial** (ícono de reloj), en la esquina superior derecha, junto a **Ver tutoriales**. Haga clic de nuevo para cerrarlo.
 
 ![Historial de eventos](/img/integracoes/intro-13.png)
 
@@ -345,10 +345,10 @@ Panel de estado en tiempo real de la cola de procesamiento:
 | Indicador | Descripción |
 | ----- | ----- |
 | **En espera** | Eventos en la cola esperando ser procesados |
-| **Procesando** | Eventos siendo procesados en este momento |
-| **Retrasados** | Eventos con retraso en el procesamiento |
-| **Completados** | Eventos procesados con éxito |
-| **Fallos** | Eventos que fallaron en el procesamiento |
+| **Procesamiento** | Eventos siendo procesados en este momento |
+| **Retrasado** | Eventos con retraso en el procesamiento |
+| **Completado** | Eventos procesados con éxito |
+| **Fallido** | Eventos que fallaron en el procesamiento |
 
 Cuando se recibe un nuevo evento, el modo en vivo se activa automáticamente.
 
@@ -359,7 +359,7 @@ Cuando se recibe un nuevo evento, el modo en vivo se activa automáticamente.
 | **Eventos** | Total de eventos procesados en el período |
 | **Éxito** | Cantidad y porcentaje de eventos exitosos |
 | **Fallos** | Cantidad de eventos que fallaron |
-| **Tiempo Promedio** | Tiempo promedio de respuesta en milisegundos |
+| **Tiempo promedio** | Tiempo promedio de respuesta en milisegundos |
 
 ### **Eventos por Día**
 
@@ -374,7 +374,7 @@ Tabla detallada con el historial de todos los eventos activados:
 | **Fecha** | Fecha y hora del evento |
 | **Evento** | Tipo de evento activado |
 | **Dirección** | Entrante, Saliente o Automatización |
-| **Puerta de enlace** | Plataforma de venta de origen, cuando la hay |
+| **Pasarela** | Plataforma de venta de origen, cuando la hay |
 | **Cliente** | Correo electrónico del cliente relacionado con el evento |
 | **Estado** | Situación del evento, como Éxito o Fallido |
 | **Tiempo** | Tiempo de respuesta en milisegundos |
