@@ -10,15 +10,15 @@ The Integrations area allows you to configure webhooks and connections with exte
 
 ---
 
-## **Incoming — Incoming URLs**
+## **Inbound — Inbound URLs**
 
-Incoming URLs are used to receive webhooks from payment gateways. Each URL generated here automatically grants student access to the corresponding product when a purchase is confirmed on the source platform.
+Inbound URLs are used to receive webhooks from payment gateways. Each URL generated here automatically grants student access to the corresponding product when a purchase is confirmed on the source platform.
 
-### **How to create a new Incoming URL** {#como-criar-uma-nova-url-de-entrada}
+### **How to create a new Inbound URL** {#como-criar-uma-nova-url-de-entrada}
 
 Click **"+ New URL"** in the upper right corner. A form will appear with the following fields:
 
-![New Incoming URL](/img/integracoes/intro-1.png)
+![New Inbound URL](/img/integracoes/intro-1.png)
 
 **Name: Identify** the integration with a descriptive name.
 
@@ -30,7 +30,7 @@ Click **"+ New URL"** in the upper right corner. A form will appear with the fol
 
 * Example: *30*
 
-**Webhook / API Key (if required):** Paste the key or token from the sales platform. Each Incoming URL has its own. If your account already has a saved key for the platform, the form shows **"Using saved key"**. To change it, click **"Use another key"** and paste the new one.
+**Webhook / API Key (if required):** Paste the key or token from the sales platform. Each Inbound URL has its own. If your account already has a saved key for the platform, the form shows **"Using saved key"**. To change it, click **"Use another key"** and paste the new one.
 
 **Products to Release:** Select which products will be automatically released when the webhook is received. Use the search field to locate them quickly.
 
@@ -40,9 +40,9 @@ Click **"+ New URL"** in the upper right corner. A form will appear with the fol
 
 After you choose a product, **Groups by Product** (optional) also appears, to set the group for each one.
 
-Once you have filled it in, click **"Create"**. The URL address shows up in the list of Incoming URLs: use the **Copy** action and paste it into the sales platform.
+Once you have filled it in, click **"Create"**. The URL address shows up in the list of Inbound URLs: use the **Copy** action and paste it into the sales platform.
 
-![New Incoming URL form](/img/integracoes/intro-2.png)
+![New Inbound URL form](/img/integracoes/intro-2.png)
 
 ### **Managing existing URLs**
 
@@ -53,21 +53,21 @@ The available actions for each URL are:
 * **Copy** — copies the endpoint to the clipboard  
 * **Deactivate** — temporarily suspends the integration  
 * **Edit** — changes the URL settings  
-* **Delete** — permanently removes the integration
+* **Remove** — permanently removes the integration
 
-![Managing Incoming URLs](/img/integracoes/intro-3.png)
+![Managing Inbound URLs](/img/integracoes/intro-3.png)
 
 ---
 
-## **Outgoing — Outgoing Webhooks**
+## **Outbound — Outbound Webhooks**
 
-Outgoing Webhooks automatically fire notifications to external URLs whenever specific events occur on the platform. Use this feature to integrate Mentorfy with tools such as CRMs, automations (n8n, Make, Zapier), and other systems.
+Outbound Webhooks automatically fire notifications to external URLs whenever specific events occur on the platform. Use this feature to integrate Mentorfy with tools such as CRMs, automations (n8n, Make, Zapier), and other systems.
 
-### **How to create a new Outgoing Webhook**
+### **How to create a new Outbound Webhook**
 
 Click **"+ New Webhook"** in the upper right corner. The form displays the following fields:
 
-![New Outgoing Webhook](/img/integracoes/intro-4.png)
+![New Outbound Webhook](/img/integracoes/intro-4.png)
 
 **Name: Identify** the integration with a descriptive name.
 
@@ -101,7 +101,7 @@ You can select multiple events for the same webhook.
 
 After filling in the form, click **"Create"** to save the webhook.
 
-![Outgoing Webhook configured](/img/integracoes/intro-5.png)
+![Outbound Webhook configured](/img/integracoes/intro-5.png)
 
 ### **Managing existing Webhooks**
 
@@ -111,7 +111,7 @@ The available actions are:
 
 * **Deactivate** — temporarily suspends webhook firing  
 * **Edit** — changes the settings  
-* **Delete** — permanently removes the webhook
+* **Remove** — permanently removes the webhook
 
 ---
 
@@ -359,7 +359,7 @@ When a new event is received, live mode is activated automatically.
 | **Events** | Total events processed in the period |
 | **Success** | Number and percentage of successful events |
 | **Failures** | Number of events that failed |
-| **Average Time** | Average response time in milliseconds |
+| **Avg Time** | Average response time in milliseconds |
 
 ### **Events per Day**
 
