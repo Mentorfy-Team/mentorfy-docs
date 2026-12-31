@@ -35,7 +35,7 @@ Todo está en la página **Tutor IA**, en el menú, dentro de **Meu Agente** (Mi
     Marca las mentorías que el Tutor debe aprender, o usa **Escolher todas** (Elegir todas). Lee las etapas solo y tarda algunos minutos. Mientras lee, la mentoría muestra **Na fila** (En cola) y después **Aprendendo** (Aprendiendo), con cuántas clases ya leyó.
   </Passo>
   <Passo titulo={<>Haz una pregunta de prueba en el <strong>Playground</strong>.</>}>
-    Pregunta como si fueras un cliente. La respuesta muestra las fuentes: haz clic en una para abrir la clase en el minuto correcto. Solo puedes liberar después de una pregunta de prueba.
+    Pregunta como si fueras un cliente. La respuesta muestra las fuentes: haz clic en una para abrir la clase en el minuto correcto. Para preguntar desde dentro de una etapa, como en el área del cliente, haz clic en **Escolher etapa** (Elegir etapa). En la prueba, todas las etapas activadas quedan desbloqueadas; cada cliente solo recibe lo que su acceso abre. Solo puedes liberar después de una pregunta de prueba.
   </Passo>
   <Passo titulo={<>Haz clic en <strong>Liberar para os alunos</strong> (Liberar) y confirma.</>}>
     Solo a partir de aquí tus clientes empiezan a ver el Tutor. Si tu cuenta usaba el Copilot del estudiante, el Tutor queda en su lugar.
@@ -44,12 +44,14 @@ Todo está en la página **Tutor IA**, en el menú, dentro de **Meu Agente** (Mi
 
 Después de liberado, la página tiene dos pestañas:
 
-- **Visão geral** (Resumen): cuántas preguntas hicieron tus clientes en el mes, cuántas resolvió el Tutor solo con tus clases, cuántas fueron para ti y el tema más preguntado.
+- **Visão geral** (Resumen): cuántas preguntas hicieron tus clientes en el mes, cuántas resolvió el Tutor solo con tus clases, cuántas fueron para ti y el tema más preguntado. Las preguntas de quienes son de tu equipo quedan fuera de la cuenta del mes, hasta 300 por mes.
 - **Configurações** (Configuración): la lista **O que o Tutor sabe** (Lo que sabe el Tutor), organizada en mentoría › módulo › etapa. Activa o desactiva mentorías enteras y, si quieres, quita módulos o etapas específicos. El dueño de la cuenta también encuentra aquí el **Termo de Ativação** (Términos de Activación).
 
 :::tip Quitar no borra en el momento
 Al desactivar una mentoría, un módulo o una etapa, aparece **Desfazer** (Deshacer) por algunos segundos. Si cambias de idea, haz clic y nada cambia en el Tutor.
 :::
+
+¿No quieres esperar la actualización automática? En **Configurações**, abre la mentoría: muestra la **Última leitura** (Última lectura) y el botón **Ler de novo agora** (Leer de nuevo ahora).
 
 Para desactivar el Tutor por un tiempo, haz clic en **Pausar**. Tus clientes dejan de ver el Tutor hasta que hagas clic en **Retomar para os alunos** (Reanudar), y no se pierde nada de lo que aprendió.
 
@@ -62,9 +64,12 @@ El Tutor no logra leer algunas etapas. Aparecen en **O Tutor não leu N aulas** 
 | Video en YouTube, Panda, Vimeo, Google Drive u otro sitio | Sube el video al [Almacenamiento](/docs/cursos/armazenamento) de Mentorfy y cambia el enlace en la etapa |
 | Video antiguo de Mentorfy | Sube el video de nuevo al Almacenamiento y cambia el enlace en la etapa |
 | Archivo de video o audio subido directo a la etapa | Sube el archivo al Almacenamiento y elígelo en la etapa |
+| PDF solo con imágenes | Envía una versión con texto |
 | No se pudo leer ahora | Suele ser pasajero. Haz clic en **Tentar de novo** (Intentar de nuevo) |
 
 Después de cambiar el video, la etapa entra sola en el Tutor por la noche, a partir de las 22 h de Brasilia.
+
+Una etapa también puede aparecer como **Lida em parte** (Leída en parte): el Tutor usa lo que pudo leer, como el texto, y el resto, como el video, quedó fuera.
 
 ## Cómo lo usa tu cliente
 
@@ -72,9 +77,12 @@ En el área de miembros, cada clase gana la pestaña **Dudas** (en el celular, e
 
 1. Pregunta sobre la clase, o elige una sugerencia lista, como "Resume esta clase en 3 puntos".
 2. Recibe la respuesta con las fuentes, y hace clic en ellas para ver el momento en el video.
-3. Si la respuesta no ayudó, hace clic en **Preguntar a [tu nombre]** para enviarte la duda, con el momento de la clase incluido.
+3. Marca si la respuesta le ayudó. En **No me ayudó**, la pantalla pregunta **¿Qué no te ayudó?**, con las opciones **No respondió**, **Está mal** y **Quedó confuso**.
+4. Si quiere tu ayuda, hace clic en **Preguntar a [tu nombre]** para enviarte la duda, con el momento de la clase incluido.
 
-La conversación con el Tutor solo la ve el propio cliente. Todo lo que preguntó queda en **Mis dudas**, y tus respuestas aparecen ahí y en la propia clase.
+Debajo del campo de pregunta, tu cliente ve el aviso "El Tutor es una IA y puede equivocarse. Confírmalo en la clase."
+
+La conversación con el Tutor solo la ve el propio cliente. Todo lo que preguntó queda en **Mis dudas**, y tus respuestas aparecen ahí y en la propia clase. Al hacer clic en una pregunta que todavía no respondiste, vuelve a la clase en la que preguntó, con la respuesta del Tutor abierta.
 
 ## Responder las dudas que te enviaron
 
